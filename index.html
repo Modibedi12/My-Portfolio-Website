@@ -3,361 +3,1140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Nova Store</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-
+<title>TECHY KICKS — Luxury Footwear</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --cream: #FAF7F2;
+    --ivory: #F5F0E8;
+    --champagne: #E8D5B0;
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #8B6914;
+    --bronze: #8B6914;
+    --platinum: #C0B49A;
+    --pearl: #F8F4EE;
+    --rose-gold: #D4A5A5;
+    --blush: #F0E6E6;
+    --sage: #B8C4B8;
+    --deep: #2C2416;
+    --text: #3D3020;
+    --muted: #8B7D6B;
+    --border: rgba(201,168,76,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+  /* CUSTOM CURSOR */
+  body { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    mix-blend-mode: multiply;
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top:0; left:0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease;
+    opacity: 0.6;
+  }
 
-body{
-background:#05060f;
-color:#fff;
-overflow-x:hidden;
-}
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--deep);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--deep);
+    background: var(--gold);
+    padding: 0.65rem 1.5rem;
+    border: none;
+    cursor: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-dark); color: var(--cream); }
 
-/* ===== BACKGROUND ===== */
-body::before{
-content:"";
-position:fixed;
-width:600px;
-height:600px;
-background:#1a2cff;
-filter:blur(160px);
-top:-200px;
-left:-200px;
-opacity:.2;
-z-index:-1;
-}
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5.5rem;
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--deep);
+    margin-bottom: 0.3rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin: 2rem 0 3rem;
+    line-height: 2;
+    max-width: 340px;
+  }
+  .hero-btns { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: var(--deep);
+    color: var(--gold);
+    border: 1px solid var(--deep);
+    cursor: none; text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--deep); border-color: var(--gold); }
+  .btn-ghost {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: none; text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-right {
+    position: relative;
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--champagne) 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'TK';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.07);
+    line-height: 1;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-shoe-wrap {
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .hero-shoe-wrap img {
+    width: 520px; max-width: 100%;
+    filter: drop-shadow(0 30px 60px rgba(44,36,22,0.2));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-18px) rotate(-3deg); }
+  }
+  .hero-price-badge {
+    position: absolute;
+    bottom: 15%; right: 10%;
+    background: var(--deep);
+    color: var(--gold);
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+  }
+  .badge-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+  .badge-price { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .hero-scroll span {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
 
-/* ===== HERO ===== */
-.hero{
-height:100vh;
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-overflow:hidden;
-}
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--deep);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+  .marquee {
+    display: flex; gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-shrink: 0;
+  }
+  .marquee-item::after { content: '◆'; font-size: 0.4rem; color: var(--platinum); }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
 
-.space{
-position:absolute;
-width:100%;
-height:100%;
-background:
-radial-gradient(circle at 20% 30%, #1a2cff33, transparent 40%),
-radial-gradient(circle at 80% 70%, #00cfff33, transparent 40%),
-#05060f;
-}
+  /* SECTION HEADER */
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-tag {
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .section-tag::before, .section-tag::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--deep);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
 
-/* RING */
-.ring{
-position:absolute;
-width:450px;
-height:450px;
-border-radius:50%;
-border:1px solid rgba(255,255,255,0.1);
-box-shadow:0 0 60px rgba(0,140,255,0.3);
-animation:rotate 20s linear infinite;
-}
+  /* COLLECTION */
+  .collection { padding: 7rem 5rem; }
+  .collection-filter {
+    display: flex; gap: 0.5rem; justify-content: center;
+    margin-bottom: 4rem;
+  }
+  .filter-btn {
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: none; transition: all 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--gold); color: var(--deep); border-color: var(--gold);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .product-card {
+    position: relative; overflow: hidden;
+    background: var(--pearl);
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover { transform: translateY(-8px); }
+  .product-card:hover .card-actions { opacity: 1; transform: translateY(0); }
+  .product-card:hover .card-img img { transform: scale(1.05) rotate(2deg); }
+  .card-badge {
+    position: absolute; top: 1.2rem; left: 1.2rem; z-index: 2;
+    font-size: 0.55rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+  }
+  .badge-new { background: var(--gold); color: var(--deep); }
+  .badge-exclusive { background: var(--deep); color: var(--gold); }
+  .badge-limited { background: var(--rose-gold); color: var(--deep); }
+  .card-img {
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--ivory), var(--champagne));
+    overflow: hidden;
+  }
+  .card-img img {
+    width: 100%; height: 100%; object-fit: contain;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 15px 30px rgba(44,36,22,0.15));
+  }
+  .card-actions {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--deep);
+    padding: 1rem;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s;
+    display: flex; gap: 0.5rem;
+  }
+  .action-btn {
+    flex: 1; padding: 0.7rem;
+    font-size: 0.55rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    border: none; cursor: none; transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .action-buy { background: var(--gold); color: var(--deep); }
+  .action-buy:hover { background: var(--gold-light); }
+  .action-wa { background: transparent; color: var(--gold); border: 1px solid var(--gold); text-decoration: none; display: flex; align-items: center; justify-content: center; }
+  .action-wa:hover { background: var(--gold); color: var(--deep); }
+  .card-info { padding: 1.5rem; }
+  .card-brand {
+    font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--deep);
+    margin-bottom: 0.3rem;
+  }
+  .card-desc {
+    font-size: 0.65rem; color: var(--muted); line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; color: var(--deep);
+  }
+  .card-price span { font-size: 0.85rem; font-weight: 400; }
+  .card-sizes { display: flex; gap: 0.3rem; }
+  .size-dot {
+    width: 22px; height: 22px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.5rem; color: var(--muted);
+  }
 
-/* CENTER */
-.center-box{
-width:220px;
-height:140px;
-border-radius:20px;
-background:linear-gradient(145deg,#0f111f,#05060f);
-box-shadow:0 30px 80px rgba(0,0,0,0.9);
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:2;
-}
+  /* FEATURED */
+  .featured {
+    padding: 6rem 5rem;
+    background: var(--deep);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .featured-img-wrap {
+    position: relative;
+    height: 500px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .featured-img-wrap::before {
+    content: '';
+    position: absolute; inset: 2rem;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .featured-img-wrap img {
+    width: 85%;
+    filter: drop-shadow(0 25px 50px rgba(0,0,0,0.5));
+    position: relative; z-index: 1;
+    animation: float 4s ease-in-out infinite;
+  }
+  .featured-text { color: var(--cream); }
+  .featured-tag {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .featured-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .featured-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem; font-weight: 300; line-height: 1;
+    margin-bottom: 1.5rem; color: var(--cream);
+  }
+  .featured-title em { color: var(--gold); font-style: italic; }
+  .featured-desc {
+    font-size: 0.7rem; line-height: 2.2; color: var(--platinum);
+    margin-bottom: 2.5rem;
+  }
+  .featured-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-bottom: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 1.5rem 0;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; color: var(--gold);
+  }
+  .stat-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--platinum); }
+  .featured-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .featured-btns { display: flex; gap: 1rem; }
+  .btn-gold {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: var(--gold); color: var(--deep);
+    border: none; cursor: none; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-outline-gold {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 2rem;
+    background: transparent; color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4); cursor: none; transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline-gold:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
 
-.center-box span{
-opacity:.6;
-}
+  /* BRAND STRIP */
+  .brands {
+    padding: 4rem 5rem;
+    background: var(--ivory);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .brands-header {
+    text-align: center;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 2.5rem;
+  }
+  .brands-grid { display: flex; gap: 3rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .brand-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; letter-spacing: 0.1em;
+    color: var(--platinum); transition: color 0.3s; cursor: none;
+  }
+  .brand-item:hover { color: var(--gold); }
 
-/* ORBIT */
-.orbit{
-position:absolute;
-width:600px;
-height:600px;
-animation:rotate 30s linear infinite;
-}
+  /* CHECKOUT SECTION */
+  .checkout-section {
+    padding: 7rem 5rem;
+    background: var(--cream);
+  }
+  .checkout-wrap {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 4rem;
+    background: var(--pearl);
+    border: 1px solid var(--border);
+    padding: 4rem;
+  }
+  .checkout-left h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--deep); margin-bottom: 0.5rem;
+  }
+  .checkout-left p {
+    font-size: 0.65rem; color: var(--muted); line-height: 2; margin-bottom: 2rem;
+  }
+  .wa-cta {
+    display: flex; align-items: center; gap: 1rem;
+    background: #25D366; color: white;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    cursor: none; text-decoration: none; transition: all 0.3s;
+  }
+  .wa-cta:hover { background: #128C7E; }
+  .wa-icon { width: 24px; height: 24px; flex-shrink: 0; }
+  .wa-text { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .wa-sub { font-size: 0.55rem; opacity: 0.85; }
+  .divider-or {
+    text-align: center; color: var(--muted);
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+  .divider-or::before, .divider-or::after {
+    content: ''; position: absolute; top: 50%;
+    width: 35%; height: 1px; background: var(--border);
+  }
+  .divider-or::before { left: 0; }
+  .divider-or::after { right: 0; }
+  .contact-info { margin-top: 2rem; }
+  .contact-row {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.65rem; color: var(--muted);
+  }
+  .contact-icon { font-size: 0.8rem; color: var(--gold); width: 16px; }
 
-.orbit img{
-position:absolute;
-width:100px;
-border-radius:18px;
-box-shadow:0 20px 60px rgba(0,0,0,0.8);
-}
+  /* FORM */
+  .checkout-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--deep); margin-bottom: 0.5rem;
+  }
+  .form-tag {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-control {
+    width: 100%; padding: 0.8rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem; color: var(--text);
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--gold); }
+  .form-control::placeholder { color: var(--platinum); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 1rem center;
+    background-color: transparent;
+    cursor: none;
+  }
+  .submit-btn {
+    width: 100%; padding: 1.1rem;
+    background: var(--deep); color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    border: none; cursor: none; transition: all 0.4s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--deep); }
 
-.orbit img:nth-child(1){top:0;left:50%;}
-.orbit img:nth-child(2){top:50%;right:0;}
-.orbit img:nth-child(3){bottom:0;left:50%;}
-.orbit img:nth-child(4){top:50%;left:0;}
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 5rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300; letter-spacing: 0.2em;
+    color: var(--cream); margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-desc { font-size: 0.65rem; color: var(--platinum); line-height: 2; }
+  .footer-col h4 {
+    font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .footer-col a {
+    display: block;
+    font-size: 0.65rem; color: var(--platinum);
+    text-decoration: none; margin-bottom: 0.8rem;
+    transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    background: rgba(0,0,0,0.3);
+    padding: 1.5rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-bottom p { font-size: 0.6rem; color: var(--platinum); letter-spacing: 0.1em; }
+  .footer-bottom span { color: var(--gold); }
 
-/* CTA */
-.cta{
-position:absolute;
-bottom:40px;
-padding:16px 34px;
-border:none;
-border-radius:40px;
-background:linear-gradient(90deg,#1a2cff,#00cfff);
-font-weight:700;
-cursor:pointer;
-}
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--deep); color: var(--gold);
+    padding: 1rem 1.5rem;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    border-left: 3px solid var(--gold);
+    transform: translateX(200%);
+    transition: transform 0.4s ease;
+    z-index: 1000;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .toast.show { transform: translateX(0); }
 
-/* ===== PRODUCTS ===== */
-.products{
-padding:80px 20px;
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:20px;
-}
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(44,36,22,0.7);
+    z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--cream);
+    padding: 3rem; max-width: 480px; width: 90%;
+    border: 1px solid var(--border);
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+  .modal-overlay.show .modal { transform: translateY(0); }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--deep);
+  }
+  .modal-close {
+    background: none; border: none; cursor: none;
+    font-size: 1.2rem; color: var(--muted);
+  }
+  .modal-shoe { text-align: center; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--ivory), var(--champagne)); padding: 2rem; }
+  .modal-shoe img { width: 180px; filter: drop-shadow(0 15px 30px rgba(44,36,22,0.15)); }
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; color: var(--deep); margin-bottom: 0.3rem;
+  }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .modal-sizes { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .modal-size {
+    padding: 0.4rem 0.8rem; border: 1px solid var(--border);
+    font-size: 0.6rem; cursor: none; transition: all 0.2s;
+    color: var(--muted); font-family: 'Montserrat', sans-serif;
+  }
+  .modal-size.selected { background: var(--deep); color: var(--gold); border-color: var(--deep); }
+  .modal-size:hover { border-color: var(--gold); color: var(--gold); }
 
-.card{
-background:rgba(255,255,255,0.04);
-border-radius:20px;
-padding:15px;
-backdrop-filter:blur(20px);
-transition:.4s;
-}
-
-.card:hover{
-transform:translateY(-10px);
-box-shadow:0 20px 60px rgba(0,140,255,0.2);
-}
-
-.card img{
-width:100%;
-border-radius:15px;
-}
-
-.card h3{margin:10px 0;}
-.card p{opacity:.6;}
-
-.card button{
-margin-top:10px;
-width:100%;
-padding:10px;
-border:none;
-border-radius:20px;
-background:linear-gradient(90deg,#1a2cff,#00cfff);
-cursor:pointer;
-}
-
-/* ===== CART ===== */
-.cart-icon{
-position:fixed;
-bottom:80px;
-right:20px;
-width:60px;
-height:60px;
-border-radius:50%;
-background:linear-gradient(90deg,#1a2cff,#00cfff);
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-}
-
-.cart{
-position:fixed;
-top:0;
-right:-100%;
-width:100%;
-max-width:400px;
-height:100%;
-background:#0a0b18;
-padding:20px;
-transition:.5s;
-overflow-y:auto;
-}
-.cart.active{right:0;}
-
-input,textarea{
-width:100%;
-margin:8px 0;
-padding:12px;
-border-radius:12px;
-border:none;
-background:#111;
-color:white;
-}
-
-.checkout-btn{
-width:100%;
-padding:15px;
-border-radius:30px;
-border:none;
-background:linear-gradient(90deg,#25D366,#128C7E);
-cursor:pointer;
-}
-
-/* ===== FOOTER ===== */
-.footer{
-padding:40px 20px;
-text-align:center;
-opacity:.6;
-}
-
-/* ANIM */
-@keyframes rotate{
-from{transform:rotate(0);}
-to{transform:rotate(360deg);}
-}
-
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    .hero-title { font-size: 3.5rem; }
+    .hero-left { padding: 3rem 2rem; }
+    .collection { padding: 4rem 2rem; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .featured { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+    .featured-img-wrap { height: 300px; }
+    .checkout-section { padding: 4rem 2rem; }
+    .checkout-wrap { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+    .footer-bottom { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .brands { padding: 3rem 2rem; }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.8rem; }
+    .section-title { font-size: 2.5rem; }
+    .featured-title { font-size: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
-
 <body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TECHY<span>KICKS</span></div>
+  <div class="nav-links">
+    <a href="#collection">Collection</a>
+    <a href="#featured">Featured</a>
+    <a href="#brands">Brands</a>
+    <a href="#checkout">Order</a>
+  </div>
+  <a href="#checkout" class="nav-cta">Shop Now</a>
+</nav>
 
 <!-- HERO -->
 <section class="hero">
-
-<div class="space"></div>
-<div class="ring"></div>
-
-<div class="center-box">
-<span>Nova Store</span>
-</div>
-
-<div class="orbit">
-<img src="https://picsum.photos/200?1">
-<img src="https://picsum.photos/200?2">
-<img src="https://picsum.photos/200?3">
-<img src="https://picsum.photos/200?4">
-</div>
-
-<button class="cta" onclick="scrollToProducts()">Enter Store</button>
-
+  <div class="hero-left">
+    <div class="hero-tag">2025 Luxury Collection</div>
+    <h1 class="hero-title">Step Into<br><em>Prestige</em></h1>
+    <p class="hero-sub">Where cutting-edge design meets unrivalled craftsmanship. Each pair tells a story of excellence that speaks before you do.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">Explore Collection</a>
+      <a href="#checkout" class="btn-ghost">Order via WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-shoe-wrap">
+      <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211d-1c9d-4b42-9078-6c704ca2cb25/AIR+FORCE+1+%2707.png" alt="Nike Air Force 1 Premium">
+      <div class="hero-price-badge">
+        <div class="badge-label">Starting from</div>
+        <div class="badge-price">R 1,499</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="products" id="products"></section>
-
-<!-- CART -->
-<div class="cart-icon" onclick="toggleCart()">🛒</div>
-
-<div class="cart" id="cart">
-<h2>Your Cart</h2>
-<div id="cartItems"></div>
-<h3 id="total">Total: R0</h3>
-
-<input id="name" placeholder="Full Name">
-<input id="phone" placeholder="Phone Number">
-<input id="address" placeholder="Delivery Address">
-<textarea id="note" placeholder="Note"></textarea>
-
-<button class="checkout-btn" onclick="sendOrder()">Place Order</button>
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">Free Delivery Nationwide</span>
+    <span class="marquee-item">Authentic Luxury Footwear</span>
+    <span class="marquee-item">WhatsApp Order: 067 342 6120</span>
+    <span class="marquee-item">New Arrivals Daily</span>
+    <span class="marquee-item">Premium Quality Guaranteed</span>
+    <span class="marquee-item">Exclusive Styles Only at Techy Kicks</span>
+    <span class="marquee-item">Free Delivery Nationwide</span>
+    <span class="marquee-item">Authentic Luxury Footwear</span>
+    <span class="marquee-item">WhatsApp Order: 067 342 6120</span>
+    <span class="marquee-item">New Arrivals Daily</span>
+    <span class="marquee-item">Premium Quality Guaranteed</span>
+    <span class="marquee-item">Exclusive Styles Only at Techy Kicks</span>
+  </div>
 </div>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="section-header">
+    <div class="section-tag">Our Curated Selection</div>
+    <h2 class="section-title">The <em>Signature</em> Collection</h2>
+  </div>
+  <div class="collection-filter">
+    <button class="filter-btn active" onclick="filterProducts('all',this)">All Styles</button>
+    <button class="filter-btn" onclick="filterProducts('nike',this)">Nike</button>
+    <button class="filter-btn" onclick="filterProducts('adidas',this)">Adidas</button>
+    <button class="filter-btn" onclick="filterProducts('jordan',this)">Jordan</button>
+    <button class="filter-btn" onclick="filterProducts('luxury',this)">Luxury</button>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured" id="featured">
+  <div class="featured-img-wrap">
+    <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/99486859-0ff3-46b4-949b-2d16af2ad421/AIR+JORDAN+1+RETRO+HIGH+OG.png" alt="Air Jordan 1 Retro High OG">
+  </div>
+  <div class="featured-text">
+    <div class="featured-tag">Shoe of the Season</div>
+    <h2 class="featured-title">Air Jordan 1<br>Retro <em>High OG</em></h2>
+    <p class="featured-desc">A silhouette that redefined culture. The Air Jordan 1 Retro High OG returns with its iconic colour-blocking and premium leather upper, carrying six decades of basketball legacy in every stitch. This is not a shoe — it is a statement.</p>
+    <div class="featured-stats">
+      <div class="stat">
+        <div class="stat-num">1985</div>
+        <div class="stat-label">Original Year</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Premium</div>
+        <div class="stat-label">Leather Upper</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Limited</div>
+        <div class="stat-label">Stock Available</div>
+      </div>
+    </div>
+    <div class="featured-price">R 3,299</div>
+    <div class="featured-btns">
+      <a href="#checkout" class="btn-gold">Order Now</a>
+      <a href="https://wa.me/27673426120?text=Hi%20Techy%20Kicks!%20I%27m%20interested%20in%20the%20Air%20Jordan%201%20Retro%20High%20OG%20at%20R3%2C299" target="_blank" class="btn-outline-gold">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands" id="brands">
+  <div class="brands-header">As seen in our collection</div>
+  <div class="brands-grid">
+    <div class="brand-item">NIKE</div>
+    <div class="brand-item">ADIDAS</div>
+    <div class="brand-item">JORDAN</div>
+    <div class="brand-item">NEW BALANCE</div>
+    <div class="brand-item">PUMA</div>
+    <div class="brand-item">CONVERSE</div>
+    <div class="brand-item">VANS</div>
+  </div>
+</div>
+
+<!-- CHECKOUT SECTION -->
+<section class="checkout-section" id="checkout">
+  <div class="section-header">
+    <div class="section-tag">Seamless Experience</div>
+    <h2 class="section-title">Place Your <em>Order</em></h2>
+  </div>
+  <div class="checkout-wrap">
+    <div class="checkout-left">
+      <h3>Quick Order</h3>
+      <p>The fastest way to secure your pair. Chat directly with our personal styling experts who'll guide you through sizing, availability, and delivery — all in real time.</p>
+
+      <a href="https://wa.me/27673426120?text=Hello%20Techy%20Kicks!%20I%27d%20like%20to%20place%20an%20order." target="_blank" class="wa-cta">
+        <svg class="wa-icon" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <div>
+          <div class="wa-text">Chat on WhatsApp</div>
+          <div class="wa-sub">067 342 6120 · Instant Response</div>
+        </div>
+      </a>
+
+      <div class="divider-or">or fill the form</div>
+
+      <div class="contact-info">
+        <div class="contact-row">
+          <span class="contact-icon">📞</span>
+          067 342 6120
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">💬</span>
+          WhatsApp preferred
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">🚚</span>
+          Nationwide delivery available
+        </div>
+        <div class="contact-row">
+          <span class="contact-icon">✓</span>
+          100% authentic guaranteed
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-right">
+      <div class="form-tag">Order Form</div>
+      <h3>Reserve Your Pair</h3>
+      <div style="height:1rem"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" class="form-control" placeholder="Your full name" id="f-name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" placeholder="+27 ..." id="f-phone">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" class="form-control" placeholder="your@email.com" id="f-email">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Shoe of Interest</label>
+        <select class="form-control form-select" id="f-shoe">
+          <option value="">— Select a style —</option>
+          <option>Nike Air Force 1 '07 — R 1,499</option>
+          <option>Adidas Ultraboost 23 — R 2,199</option>
+          <option>Air Jordan 1 Retro High OG — R 3,299</option>
+          <option>Nike Dunk Low Retro — R 1,799</option>
+          <option>New Balance 550 — R 1,699</option>
+          <option>Yeezy Boost 350 V2 — R 3,999</option>
+          <option>Nike Air Max 270 — R 2,499</option>
+          <option>Puma Suede Classic — R 999</option>
+          <option>Converse Chuck Taylor All Star — R 899</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Shoe Size (UK)</label>
+          <select class="form-control form-select" id="f-size">
+            <option value="">Size</option>
+            <option>UK 5</option><option>UK 6</option><option>UK 7</option>
+            <option>UK 8</option><option>UK 9</option><option>UK 10</option>
+            <option>UK 11</option><option>UK 12</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Delivery City</label>
+          <input type="text" class="form-control" placeholder="e.g. Polokwane" id="f-city">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea class="form-control" rows="3" placeholder="Colour preference, special requests..." id="f-notes" style="resize:vertical"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitOrder()">Submit Order Request ◆</button>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
-<div class="footer">
-© 2026 Nova Store • Premium Experience
+<footer>
+  <div>
+    <div class="footer-logo">TECHY<span>KICKS</span></div>
+    <p class="footer-desc">South Africa's premier luxury footwear destination. We curate only the finest in contemporary and classic shoe culture, delivering excellence to your door.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Collection</h4>
+    <a href="#">New Arrivals</a>
+    <a href="#">Nike Series</a>
+    <a href="#">Jordan Brand</a>
+    <a href="#">Adidas Premium</a>
+    <a href="#">Limited Editions</a>
+  </div>
+  <div class="footer-col">
+    <h4>Service</h4>
+    <a href="#">Size Guide</a>
+    <a href="#">Delivery Info</a>
+    <a href="#">Returns Policy</a>
+    <a href="#">Authenticity</a>
+    <a href="#">Track Order</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <a href="https://wa.me/27673426120" target="_blank">WhatsApp: 067 342 6120</a>
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="#">TikTok</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 <span>Techy Kicks</span> — Luxury Footwear South Africa. All rights reserved.</p>
+  <p>Crafted with <span>◆</span> passion for excellence</p>
 </div>
 
-<script>
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Product Name</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-shoe">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-name" id="modal-name"></div>
+    <div class="modal-price" id="modal-price"></div>
+    <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;font-family:'Montserrat',sans-serif;">Select Size (UK)</div>
+    <div class="modal-sizes" id="modal-sizes"></div>
+    <div style="display:flex;gap:0.8rem;margin-top:1rem;">
+      <a id="modal-wa" href="#" target="_blank" class="btn-primary" style="flex:1;text-align:center;">Order via WhatsApp</a>
+      <a href="#checkout" onclick="closeModal()" class="btn-ghost" style="flex:1;text-align:center;">Fill Form</a>
+    </div>
+  </div>
+</div>
 
-const products=[
-{id:1,name:"iPhone 13",price:12000,img:"https://picsum.photos/300?10"},
-{id:2,name:"Sneakers",price:400,img:"https://picsum.photos/300?1"},
-{id:3,name:"Watch",price:900,img:"https://picsum.photos/300?3"},
-{id:4,name:"Perfume",price:500,img:"https://picsum.photos/300?13"},
-{id:5,name:"Laptop",price:15000,img:"https://picsum.photos/300?11"},
-{id:6,name:"Hoodie",price:350,img:"https://picsum.photos/300?2"},
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {
+    brand: "Nike", name: "Air Force 1 '07", desc: "The legend lives on. Classic silhouette with a premium leather upper and heritage sole.",
+    price: "R 1,499", img: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/b7d9211d-1c9d-4b42-9078-6c704ca2cb25/AIR+FORCE+1+%2707.png",
+    badge: "badge-new", badgeText: "New", category: "nike", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10","UK 11"]
+  },
+  {
+    brand: "Adidas", name: "Ultraboost 23", desc: "Next-generation Boost cushioning wrapped in a Primeknit+ upper. Run in absolute luxury.",
+    price: "R 2,199", img: "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/fbaf991a78bc4896a3e9ad7800abcec6_9366/Ultraboost_23_Shoes_Black_HQ8878_01_standard.jpg",
+    badge: "badge-exclusive", badgeText: "Exclusive", category: "adidas", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10"]
+  },
+  {
+    brand: "Jordan", name: "Air Jordan 1 Retro High OG", desc: "The silhouette that changed everything. Premium leather. Iconic colourblocking. Timeless status.",
+    price: "R 3,299", img: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/99486859-0ff3-46b4-949b-2d16af2ad421/AIR+JORDAN+1+RETRO+HIGH+OG.png",
+    badge: "badge-limited", badgeText: "Limited", category: "jordan", sizes: ["UK 7","UK 8","UK 9","UK 10","UK 11"]
+  },
+  {
+    brand: "Nike", name: "Dunk Low Retro", desc: "Born on the basketball court, reborn as a cultural phenomenon. Clean, versatile, essential.",
+    price: "R 1,799", img: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/9f1a2a4b-2945-4b9b-b3b3-3f5b9db40af8/NIKE+DUNK+LOW+RETRO.png",
+    badge: "badge-new", badgeText: "New", category: "nike", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10"]
+  },
+  {
+    brand: "New Balance", name: "550 White Green", desc: "Court-inspired heritage. A clean canvas with vintage athletic character that never goes out of style.",
+    price: "R 1,699", img: "https://nb.scene7.com/is/image/NB/bb550wtg_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=880",
+    badge: "badge-exclusive", badgeText: "Exclusive", category: "luxury", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10","UK 11"]
+  },
+  {
+    brand: "Adidas", name: "Yeezy Boost 350 V2", desc: "The most coveted silhouette of its generation. Primeknit upper, full-length Boost. Pure icon.",
+    price: "R 3,999", img: "https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/bb4a038a5c7b47c09f79a78200abcecf_9366/Yeezy_Boost_350_V2_Shoes_Black_FU9006_01_standard.jpg",
+    badge: "badge-limited", badgeText: "Limited", category: "luxury", sizes: ["UK 7","UK 8","UK 9","UK 10"]
+  },
+  {
+    brand: "Nike", name: "Air Max 270", desc: "Nike's biggest Air unit yet. An exaggerated heel and breathable mesh upper for all-day comfort and style.",
+    price: "R 2,499", img: "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/skwgyqrbfzhu6uyeh0gg/AIR+MAX+270.png",
+    badge: "badge-new", badgeText: "New", category: "nike", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10","UK 11","UK 12"]
+  },
+  {
+    brand: "Puma", name: "Suede Classic XXI", desc: "Half a century of street style in one shoe. The Puma Suede is the original sneaker culture icon.",
+    price: "R 999", img: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_2000,h_2000/global/374915/01/sv01/fnd/PNA/fmt/png/Suede-Classic-XXI-Sneakers",
+    badge: "badge-new", badgeText: "New", category: "luxury", sizes: ["UK 6","UK 7","UK 8","UK 9","UK 10"]
+  },
+  {
+    brand: "Converse", name: "Chuck Taylor All Star", desc: "The original. Over 100 years of rebellious spirit distilled into the most iconic canvas high-top ever made.",
+    price: "R 899", img: "https://www.converse.com/dw/image/v2/BCZC_PRD/on/demandware.static/-/Sites-cnv-master-catalog/default/dw12a41f01/images/a_107/M9160_A_107X1.jpg",
+    badge: "badge-exclusive", badgeText: "Classic", category: "luxury", sizes: ["UK 5","UK 6","UK 7","UK 8","UK 9","UK 10","UK 11"]
+  }
 ];
 
-let cart=[];
-const container=document.getElementById("products");
+function renderProducts(filter) {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map((p) => {
+    const idx = products.indexOf(p);
+    return `
+    <div class="product-card">
+      <div class="${p.badge} card-badge">${p.badgeText}</div>
+      <div class="card-img">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0.3'">
+      </div>
+      <div class="card-actions">
+        <button class="action-btn action-buy" onclick="openModal(${idx})">Quick Order</button>
+        <a class="action-btn action-wa" href="https://wa.me/27673426120?text=Hi%20Techy%20Kicks!%20I%27d%20like%20to%20order%20${encodeURIComponent(p.name)}%20at%20${encodeURIComponent(p.price)}" target="_blank">WhatsApp</a>
+      </div>
+      <div class="card-info">
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="card-price"><span>ZAR </span>${p.price.replace('R ','')}</div>
+          <div class="card-sizes">
+            ${p.sizes.slice(0,3).map(s => `<div class="size-dot">${s.replace('UK ','')}</div>`).join('')}
+            ${p.sizes.length > 3 ? `<div class="size-dot">+${p.sizes.length-3}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
 
-products.forEach(p=>{
-container.innerHTML+=`
-<div class="card">
-<img src="${p.img}">
-<h3>${p.name}</h3>
-<p>R${p.price}</p>
-<button onclick="addToCart(${p.id})">Add to Cart</button>
-</div>`;
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function openModal(idx) {
+  const p = products[idx];
+  document.getElementById('modal-title').textContent = p.brand;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-price').textContent = p.price;
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-sizes').innerHTML = p.sizes.map(s => `<div class="modal-size" onclick="selectSize(this,'${s}','${encodeURIComponent(p.name)}','${encodeURIComponent(p.price)}')">${s}</div>`).join('');
+  document.getElementById('modal-wa').href = `https://wa.me/27673426120?text=Hi%20Techy%20Kicks!%20I%27d%20like%20to%20order%20*${encodeURIComponent(p.name)}*%20at%20*${encodeURIComponent(p.price)}*`;
+  document.getElementById('modal').classList.add('show');
+}
+
+function selectSize(el, size, productEncoded, priceEncoded) {
+  document.querySelectorAll('.modal-size').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('modal-wa').href = `https://wa.me/27673426120?text=Hi%20Techy%20Kicks!%20I%27d%20like%20to%20order%20*${productEncoded}*%20in%20*${encodeURIComponent(size)}*%20at%20*${priceEncoded}*%20%F0%9F%94%A5`;
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+function submitOrder() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const shoe = document.getElementById('f-shoe').value;
+  const size = document.getElementById('f-size').value;
+  const city = document.getElementById('f-city').value.trim();
+  const notes = document.getElementById('f-notes').value.trim();
+  if (!name || !phone || !shoe || !size) {
+    showToast('Please fill in all required fields');
+    return;
+  }
+  const msg = `Hello Techy Kicks! 👟\n\nNew Order Request:\n*Name:* ${name}\n*Phone:* ${phone}\n*Shoe:* ${shoe}\n*Size:* ${size}\n*City:* ${city || 'Not specified'}\n*Notes:* ${notes || 'None'}\n\nPlease confirm availability and delivery. Thank you!`;
+  window.open(`https://wa.me/27673426120?text=${encodeURIComponent(msg)}`, '_blank');
+  showToast('Redirecting to WhatsApp — your order is almost placed!');
+  setTimeout(() => {
+    ['f-name','f-phone','f-email','f-city','f-notes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('f-shoe').selectedIndex = 0;
+    document.getElementById('f-size').selectedIndex = 0;
+  }, 2000);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+});
+function animateRing() {
+  rx += (mx - rx - 18) * 0.12;
+  ry += (my - ry - 18) * 0.12;
+  ring.style.transform = `translate(${rx}px, ${ry}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+document.addEventListener('mouseover', e => {
+  if (e.target.closest('a, button, .filter-btn, .modal-size, .brand-item')) {
+    cursor.style.width = '24px';
+    cursor.style.height = '24px';
+  }
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('a, button, .filter-btn, .modal-size, .brand-item')) {
+    cursor.style.width = '12px';
+    cursor.style.height = '12px';
+  }
 });
 
-function addToCart(id){
-let item=cart.find(i=>i.id===id);
-if(item){item.qty++;}
-else{
-let p=products.find(i=>i.id===id);
-cart.push({...p,qty:1});
-}
-updateCart();
-}
-
-function updateCart(){
-let items=document.getElementById("cartItems");
-items.innerHTML="";
-let total=0;
-
-cart.forEach(i=>{
-total+=i.price*i.qty;
-items.innerHTML+=`${i.name} x${i.qty} – R${i.price*i.qty}<br>`;
+// Close modal on overlay click
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
 });
 
-document.getElementById("total").innerText="Total: R"+total;
-}
-
-function toggleCart(){
-document.getElementById("cart").classList.toggle("active");
-}
-
-function scrollToProducts(){
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
-}
-
-function sendOrder(){
-
-let name=document.getElementById("name").value;
-let phone=document.getElementById("phone").value;
-let address=document.getElementById("address").value;
-let note=document.getElementById("note").value;
-
-if(!name||!phone||!address){
-alert("Fill all fields");
-return;
-}
-
-let msg=`Hi, I want to place an order:
-
-Name: ${name}
-Phone: ${phone}
-Address: ${address}
-
-Items:
-`;
-
-let total=0;
-
-cart.forEach(i=>{
-msg+=`- ${i.name} x${i.qty} – R${i.price*i.qty}
-`;
-total+=i.price*i.qty;
-});
-
-msg+=`
-Total: R${total}
-`;
-
-if(note) msg+=`
-Note: ${note}`;
-
-window.open("https://wa.me/27673426120?text="+encodeURIComponent(msg));
-}
-
+renderProducts('all');
 </script>
-
 </body>
 </html>
